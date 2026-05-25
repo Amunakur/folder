@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Portfólio de Cursos - AESP | Academia Estadual de Segurança Pública</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.4;
+        }
+
+        /* Header com identidade visual */
+        .header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a62 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+        .header h1 i {
+            margin-right: 8px;
+        }
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+        .badge-data {
+            background-color: rgba(255,255,240,0.2);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        /* Barra de filtros e busca */
+        .filtros {
+            max-width: 1300px;
+            margin: 1.8rem auto 0;
+            padding: 0 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+        .btn-filtro {
+            background: #e2e8f0;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1e3a5f;
+        }
+        .btn-filtro.ativo {
+            background: #1a4a62;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .btn-filtro:hover:not(.ativo) {
+            background: #cbd5e1;
+        }
+        .busca input {
+            padding: 0.6rem 1rem;
+            width: 260px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        .busca input:focus {
+            border-color: #1a4a62;
+            box-shadow: 0 0 0 2px rgba(26,74,98,0.2);
+        }
+
+        /* Container dos cards */
+        .container-cursos {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.5rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.6rem;
+        }
+
+        /* Card individual */
+        .card-curso {
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e2edf2;
+        }
+        .card-curso:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.15);
+        }
+        .card-header {
+            background: #eef3f7;
+            padding: 1rem 1.2rem;
+            border-bottom: 3px solid #1a4a62;
+        }
+        .card-header h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            line-height: 1.3;
+        }
+        .modalidade {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-top: 0.5rem;
+            background: #d9e8ef;
+            color: #0f3b4f;
+        }
+        .modalidade.presencial { background: #1e6f5c; color: white; }
+        .modalidade.ead { background: #2c5282; color: white; }
+        .card-body {
+            padding: 1rem 1.2rem;
+            flex: 1;
+        }
+        .info-linha {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.85rem;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .info-label {
+            font-weight: 700;
+            min-width: 70px;
+            color: #2c5a6e;
+        }
+        .info-valor {
+            color: #1f3b48;
+        }
+        .vagas-limitadas {
+            background: #fff3cd;
+            border-left: 4px solid #e6a017;
+            padding: 0.3rem 0.6rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7a5a00;
+            margin-top: 0.6rem;
+        }
+        .card-footer {
+            padding: 0.8rem 1.2rem 1.2rem;
+            border-top: 1px solid #e9edf2;
+            background: #fefefe;
+        }
+        .btn-inscricao {
+            background: #1a4a62;
+            border: none;
+            width: 100%;
+            padding: 0.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .btn-inscricao:hover {
+            background: #0f3b4f;
+            transform: scale(0.98);
+        }
+
+        .sem-resultados {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 3rem;
+            color: #5e727d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.75rem;
+            color: #597a8c;
+            border-top: 1px solid #cbdae6;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 680px) {
+            .filtros {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .busca input {
+                width: 100%;
+            }
+            .container-cursos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1><i>🎓</i> Portfólio de Cursos</h1>
+    <p>Academia Estadual de Segurança Pública - AESP | Minas Gerais</p>
+    <div class="badge-data">📅 Setembro 2024 | Cursos presenciais e a distância</div>
+</div>
+
+<div class="filtros">
+    <div class="btn-group" id="filtroModalidade">
+        <button class="btn-filtro ativo" data-modalidade="todos">📌 Todos</button>
+        <button class="btn-filtro" data-modalidade="presencial">🏛️ Presenciais</button>
+        <button class="btn-filtro" data-modalidade="ead">💻 EAD</button>
+    </div>
+    <div class="busca">
+        <input type="text" id="campoBusca" placeholder="🔍 Buscar curso, público ou local...">
+    </div>
+</div>
+
+<div class="container-cursos" id="listaCursos"></div>
+
+<footer>
+    📍 Cursos sujeitos a alterações. Consulte sempre o site oficial da AESP para confirmação de vagas e inscrições.
+</footer>
+
+<script>
+    // ==================== DADOS EXTRAÍDOS DO FOLDER ====================
+    const cursos = [
+        // --- PRESENCIAIS ---
+        { titulo: "Estágio de Ações Policiais Penais - EAPP", modalidade: "presencial", publico: "Policiais Penais Efetivos (aprovados no TCAF)", carga: "40h", vagas: "30", datas: "02 a 06/09/2024", obs: "Indicação DEPEN" },
+        { titulo: "Low Light - Coirmãs", modalidade: "presencial", publico: "Forças de segurança e defesa de MG", carga: "12h", vagas: "20", datas: "03/09/2024", obs: "Indicação Coirmã" },
+        { titulo: "Capacitação de Intendentes das Unidades Prisionais", modalidade: "presencial", publico: "Servidores das Unidades Prisionais (intendências)", carga: "16h", vagas: "100", datas: "10 e 11/09/2024", obs: "Aprovados na etapa EAD" },
+        { titulo: "Treinamento Operacional para Manuseio de Arma de Fogo", modalidade: "presencial", publico: "Policiais Penais Efetivos de MG", carga: "10h", vagas: "28", datas: "11/09/2024", obs: "Via link" },
+        { titulo: "Combate Velado", modalidade: "presencial", publico: "Policiais Penais Efetivos de MG", carga: "10h", vagas: "28", datas: "12/09/2024", obs: "Via link" },
+        { titulo: "Defesa Pessoal Policial – DPP", modalidade: "presencial", publico: "Policiais Penais e Agentes Socioeducativos", carga: "5h", vagas: "30", datas: "12/09/2024", obs: "Indicação DEPEN/SUASE" },
+        { titulo: "Atendimento Pré-Hospitalar (APH) Protocolo MARCI (Multiplicador)", modalidade: "presencial", publico: "Policiais Penais lotados no DEPEN", carga: "100h", vagas: "40", datas: "16 a 25/09/2024", obs: "Indicação DEPEN" },
+        { titulo: "Atendimento Pré-Hospitalar (APH) Protocolo MARCI", modalidade: "presencial", publico: "Policiais Penais e Agentes Socioeducativos", carga: "16h", vagas: "30", datas: "24 e 25/09/2024", obs: "Indicação DEPEN/SUASE" },
+        { titulo: "Treinamento Operacional Policial", modalidade: "presencial", publico: "Policiais Penais Efetivos de MG", carga: "4h", vagas: "480", datas: "16 a 19/09/2024", obs: "Indicação DEPEN" },
+        { titulo: "Registro de Eventos de Defesa Social - REDS", modalidade: "presencial", publico: "Agentes Socioeducativos (coordenadores/supervisores)", carga: "12h", vagas: "40", datas: "17 e 18/09/2024", obs: "Indicação SUASE" },
+        { titulo: "Operador de Fuzil", modalidade: "presencial", publico: "Policiais Penais Efetivos de MG", carga: "10h", vagas: "30", datas: "17/09/2024", obs: "Indicação DEPEN" },
+        { titulo: "Treinamento Prisional Básico - TPB (presencial)", modalidade: "presencial", publico: "Policiais Penais Efetivos de MG", carga: "40h", vagas: "570", datas: "23 a 27/09/2024", obs: "Aprovados na fase EAD" },
+        { titulo: "Defesa Pessoal Policial - DPP (Coirmãs)", modalidade: "presencial", publico: "Forças de segurança e defesa de MG", carga: "5h", vagas: "30", datas: "23/09/2024", obs: "Indicação Coirmã" },
+        { titulo: "Atendimento Pré-Hospitalar (APH) - MARC1 (Coirmãs)", modalidade: "presencial", publico: "Forças de segurança e defesa de MG", carga: "12h", vagas: "60", datas: "24 e 25/09/2024", obs: "Indicação Coirmã" },
+        { titulo: "Pistola de Combate (Coirmãs)", modalidade: "presencial", publico: "Forças de segurança e defesa de MG", carga: "12h", vagas: "20", datas: "26/09/2024", obs: "Indicação Coirmã" },
+        
+        // --- CURSOS EAD ---
+        { titulo: "Inteligência Emocional e Gestão de Conflitos", modalidade: "ead", publico: "Servidores da SEJUSP", carga: "10h", vagas: "Ilimitadas", datas: "16 a 27/09", obs: "Aberto ao público alvo" },
+        { titulo: "Libras para a Segurança Pública", modalidade: "ead", publico: "Servidores da SEJUSP e forças de segurança", carga: "40h", vagas: "Ilimitadas", datas: "12/08 a 27/09", obs: "Aberto ao público alvo" },
+        { titulo: "Noções Básicas de Microsoft Teams", modalidade: "ead", publico: "Servidores administrativos do Governo de MG", carga: "07h", vagas: "Ilimitadas", datas: "08/04 a 16/12", obs: "Aberto ao público alvo" },
+        { titulo: "Prevenção ao Suicídio no Sistema Socioeducativo", modalidade: "ead", publico: "Profissionais da execução de medidas socioeducativas", carga: "30h", vagas: "Ilimitadas", datas: "09 a 27/09", obs: "Apenas público alvo" },
+        { titulo: "Procedimento Administrativo Disciplinar no Âmbito da Execução Penal", modalidade: "ead", publico: "Servidores lotados no DEPEN", carga: "10h", vagas: "Ilimitadas", datas: "09/09 a 16/12", obs: "Aberto ao público alvo" },
+        { titulo: "Registro de Eventos de Defesa Social (Prisional)", modalidade: "ead", publico: "Policiais Penais efetivos de MG", carga: "40h", vagas: "Ilimitado", datas: "Curso liberado 10/06 (30d para conclusão)", obs: "Aberto ao público alvo" },
+        { titulo: "Treinamento Prisional Básico (EAD + presencial)", modalidade: "ead", publico: "Policiais Penais efetivos de MG", carga: "158h (118h EAD + 40h presencial)", vagas: "Ilimitadas", datas: "Até 60 dias para EAD", obs: "Apenas público alvo" },
+        { titulo: "Saúde Mental", modalidade: "ead", publico: "Profissionais do sistema socioeducativo", carga: "18h", vagas: "Ilimitadas", datas: "16 a 27/09", obs: "Apenas público alvo" }
+    ];
+
+    // Referências DOM
+    const container = document.getElementById("listaCursos");
+    const botoesFiltro = document.querySelectorAll("#filtroModalidade .btn-filtro");
+    const buscaInput = document.getElementById("campoBusca");
+
+    let modalidadeAtiva = "todos";
+    let termoBusca = "";
+
+    // Função para renderizar cards conforme filtros
+    function renderizarCursos() {
+        const cursosFiltrados = cursos.filter(curso => {
+            // Filtro por modalidade
+            if (modalidadeAtiva !== "todos" && curso.modalidade !== modalidadeAtiva) return false;
+            // Filtro por busca (título, público, observação)
+            if (termoBusca.trim() !== "") {
+                const buscaLower = termoBusca.toLowerCase();
+                return curso.titulo.toLowerCase().includes(buscaLower) ||
+                       curso.publico.toLowerCase().includes(buscaLower) ||
+                       (curso.obs && curso.obs.toLowerCase().includes(buscaLower));
+            }
+            return true;
+        });
+
+        if (cursosFiltrados.length === 0) {
+            container.innerHTML = `<div class="sem-resultados">😕 Nenhum curso encontrado. Tente outro filtro ou busca.</div>`;
+            return;
+        }
+
+        container.innerHTML = cursosFiltrados.map(curso => {
+            const modalidadeClass = curso.modalidade === "presencial" ? "presencial" : "ead";
+            const modalidadeLabel = curso.modalidade === "presencial" ? "🏛️ Presencial" : "💻 Educação a Distância";
+            const vagasLimitadas = (curso.vagas !== "Ilimitadas" && curso.vagas !== "Ilimitado" && curso.vagas !== "Ilimitados") ? true : false;
+            
+            return `
+                <div class="card-curso">
+                    <div class="card-header">
+                        <h3>${escapeHtml(curso.titulo)}</h3>
+                        <span class="modalidade ${modalidadeClass}">${modalidadeLabel}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-linha"><span class="info-label">👥 Público:</span><span class="info-valor">${escapeHtml(curso.publico)}</span></div>
+                        <div class="info-linha"><span class="info-label">⏱️ Carga:</span><span class="info-valor">${escapeHtml(curso.carga)}</span></div>
+                        <div class="info-linha"><span class="info-label">📆 Datas:</span><span class="info-valor">${escapeHtml(curso.datas)}</span></div>
+                        <div class="info-linha"><span class="info-label">🎫 Vagas:</span><span class="info-valor">${escapeHtml(curso.vagas)}</span></div>
+                        ${curso.obs ? `<div class="info-linha"><span class="info-label">📌 Obs:</span><span class="info-valor">${escapeHtml(curso.obs)}</span></div>` : ''}
+                        ${vagasLimitadas ? '<div class="vagas-limitadas">⚠️ Vagas limitadas! Fique atento.</div>' : ''}
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-inscricao" onclick="alert('🔗 Redirecionar para inscrição: ${escapeHtml(curso.titulo)}. Consulte o site da AESP.')">📝 Ver inscrições</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // Função auxiliar para evitar XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Eventos dos filtros
+    botoesFiltro.forEach(btn => {
+        btn.addEventListener("click", () => {
+            botoesFiltro.forEach(b => b.classList.remove("ativo"));
+            btn.classList.add("ativo");
+            modalidadeAtiva = btn.getAttribute("data-modalidade");
+            renderizarCursos();
+        });
+    });
+
+    // Evento de busca com debounce simples
+    let timeoutBusca;
+    buscaInput.addEventListener("input", (e) => {
+        clearTimeout(timeoutBusca);
+        timeoutBusca = setTimeout(() => {
+            termoBusca = e.target.value;
+            renderizarCursos();
+        }, 300);
+    });
+
+    // Renderização inicial
+    renderizarCursos();
+</script>
+</body>
+</html>
